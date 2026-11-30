@@ -117,7 +117,7 @@
   --dsw-specific-sidebar-fill: #E8E2D3;
   --dsw-specific-sidebar-nav-item-hover: #8B3C1C14;
   --dsw-specific-sidebar-nav-item-active: #8B3C1C22;
-  --dsw-specific-sidebar-nav-item-active-accent: #8B3C1C;
+  --dsw-specific-sidebar-nav-item-active-accent: #8B3C1C26;
   --dsw-shadow-lv1: 0 1px 3px #29292310;
   --dsw-shadow-lv2: 0 5px 20px #29292318;
   --dsw-shadow-lv3: 0 14px 40px #29292322;
@@ -251,7 +251,7 @@ body[data-ds-dark-theme] {
   --dsw-specific-sidebar-fill: #252B29;
   --dsw-specific-sidebar-nav-item-hover: #E6996814;
   --dsw-specific-sidebar-nav-item-active: #E6996822;
-  --dsw-specific-sidebar-nav-item-active-accent: #E69968;
+  --dsw-specific-sidebar-nav-item-active-accent: #E6996826;
   --dsw-shadow-lv1: 0 1px 3px #00000010;
   --dsw-shadow-lv2: 0 5px 20px #00000018;
   --dsw-shadow-lv3: 0 14px 40px #00000022;
@@ -349,18 +349,20 @@ body:has([data-windows-menu]) [data-dsh-surface="root"] > :first-child::after {
    fill is deliberately not copied. */
 /* Covers every user-side bubble: the durable row (node kind "user"), the local
    submission echo and the pending steering item, so a message sent while the
-   agent is still working keeps the themed bubble too. All three hooks are data
-   attributes, not CSS-Modules class names. */
-:is([data-chat-flow-kind="user"],[data-submission-echo],[data-pending-steering]) {
+   agent is still working keeps the themed bubble too. An accepted steering
+   message becomes a durable row of node kind "steering" and drops both the echo
+   and pending hooks, so the kind attribute has to be matched as well. All four
+   hooks are data attributes, not CSS-Modules class names. */
+:is([data-chat-flow-kind="user"],[data-chat-flow-kind="steering"],[data-submission-echo],[data-pending-steering]) {
   background-color:transparent;
 }
-:is([data-chat-flow-kind="user"],[data-submission-echo],[data-pending-steering]) [data-message-bubble] {
+:is([data-chat-flow-kind="user"],[data-chat-flow-kind="steering"],[data-submission-echo],[data-pending-steering]) [data-message-bubble] {
   position:relative;background-color:var(--rhine-card);border-radius:2px;
   padding:10px 26px 10px 26px;
   background-image:linear-gradient(90deg,var(--rhine-blue) 0 33.34%,var(--rhine-gold) 33.34% 66.67%,var(--rhine-orange) 66.67% 100%);
   background-size:14px 100%;background-position:left top;background-repeat:no-repeat;
 }
-:is([data-chat-flow-kind="user"],[data-submission-echo],[data-pending-steering]) [data-message-bubble]::after {
+:is([data-chat-flow-kind="user"],[data-chat-flow-kind="steering"],[data-submission-echo],[data-pending-steering]) [data-message-bubble]::after {
   content:"";position:absolute;top:8px;right:8px;width:8px;height:8px;
   background:var(--rhine-orange);pointer-events:none;
 }

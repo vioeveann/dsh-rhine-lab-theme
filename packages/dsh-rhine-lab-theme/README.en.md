@@ -19,9 +19,9 @@ The screenshots below were captured in the DeepSeek Harness desktop client. Acco
 
 Build the tarball with `npm run build` (it lands in `dist/`). The Skin ZIP is for manual installation when Skin Center is already present; the Source ZIP is for development.
 
-Download `dsh-rhine-lab-theme-1.0.0.tgz`. In official DSH Desktop, open Plugins > Add plugin, enter the tarball's absolute local path and install. After installation, click Enable now. The plugin declares Skin Center as a dependency, installs its artwork on first activation and selects Rhine Lab automatically. Later launches preserve your choices. Keep using the ordinary DSH application shortcut. The package has not been published to npm yet.
+Download `dsh-rhine-lab-theme-1.0.3.tgz`. In official DSH Desktop, open Plugins > Add plugin, enter the tarball's absolute local path and install. After installation, click Enable now. The plugin declares Skin Center as a dependency, installs its artwork on first activation and selects Rhine Lab automatically. Later launches preserve your choices. Keep using the ordinary DSH application shortcut.
 
-For Web, run `dsh plugin --profile web add "C:\Downloads\dsh-rhine-lab-theme-1.0.0.tgz"`, then start the host with `dsh web`. A refused connection at port 3080 means the host is not running; installing a theme does not start a persistent web host. Do not use the ordinary CLI to mutate Desktop's reserved profile.
+For Web, run `dsh plugin --profile web add "C:\Downloads\dsh-rhine-lab-theme-1.0.3.tgz"`, then start the host with `dsh web`. A refused connection at port 3080 means the host is not running; installing a theme does not start a persistent web host. Do not use the ordinary CLI to mutate Desktop's reserved profile.
 
 For an asset-only installation with Skin Center already present, copy the Skin ZIP's `rhine-lab` directory into `$DSH_HOME/skins/` and select Rhine Lab in Settings > Skin Center.
 

@@ -1,4 +1,4 @@
-# 发版流程（1.0.0）
+# 发版流程（1.0.3）
 
 ## 产物
 
@@ -6,9 +6,9 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| `dsh-rhine-lab-theme-1.0.0.tgz` | 插件包，桌面版「插件 → 添加插件」直接安装 |
-| `Rhine-Lab-DSH-Theme-1.0.0-Skin.zip` | 皮肤包，已有皮肤中心时手动安装 |
-| `Rhine-Lab-DSH-Theme-1.0.0-Source.zip` | 源码包，开发用 |
+| `dsh-rhine-lab-theme-1.0.3.tgz` | 插件包，桌面版「插件 → 添加插件」直接安装 |
+| `Rhine-Lab-DSH-Theme-1.0.3-Skin.zip` | 皮肤包，已有皮肤中心时手动安装 |
+| `Rhine-Lab-DSH-Theme-1.0.3-Source.zip` | 源码包，开发用 |
 | `SHA256SUMS.txt` | 三个产物的校验和 |
 
 ## 步骤
@@ -22,7 +22,7 @@ npm run build                # 打包，输出到 dist/
 sha256sum -c dist/SHA256SUMS.txt
 ```
 
-发布时把 tarball 和校验和一起上传，打 tag `dsh-v1.0.0`。
+发布时把 tarball 和校验和一起上传，打 tag `dsh-v1.0.3`。
 
 npm 上架后，安装可以简写成 `dsh plugin --profile desktop add dsh-rhine-lab-theme`。
 
