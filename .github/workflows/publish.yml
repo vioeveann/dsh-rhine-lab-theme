@@ -50,7 +50,11 @@ jobs:
             echo "- package: \`$NAME@$VERSION\`"
             echo "- cwd: \`$(pwd)\`"
           } >> "$GITHUB_STEP_SUMMARY"
-          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
+          # NOTE: `npm view pkg@missing` exits 0 with empty output on npm 12,
+          # so compare the resolved version string instead of the exit code.
+          RESOLVED=$(npm view "$NAME@$VERSION" version 2>/dev/null || true)
+          echo "- resolved: \`${RESOLVED:-<none>}\`" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$RESOLVED" = "$VERSION" ]; then
             echo "already=true" >> "$GITHUB_OUTPUT"
             echo "→ already on the registry, skipping" >> "$GITHUB_STEP_SUMMARY"
           else
