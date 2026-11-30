@@ -1,0 +1,53 @@
+name: publish
+
+# Publishes packages/dsh-rhine-lab-theme to npm via OIDC trusted publishing
+# (no NPM_TOKEN needed). Safe to re-run: skips when the version is already on
+# the registry.
+
+on:
+  push:
+    branches: [main]
+    tags: ["dsh-v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/dsh-rhine-lab-theme
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Use the latest npm (OIDC trusted publishing needs npm >= 11.5)
+        run: npm install -g npm@latest
+
+      - name: Show toolchain
+        run: |
+          node -v
+          npm -v
+
+      - name: Is this version already published?
+        id: check
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if npm view "dsh-rhine-lab-theme@$VERSION" version >/dev/null 2>&1; then
+            echo "already=true" >> "$GITHUB_OUTPUT"
+            echo "dsh-rhine-lab-theme@$VERSION is already on the registry, skipping."
+          else
+            echo "already=false" >> "$GITHUB_OUTPUT"
+            echo "dsh-rhine-lab-theme@$VERSION is not on the registry yet, will publish."
+          fi
+
+      - name: Publish
+        if: steps.check.outputs.already == 'false'
+        run: npm publish --provenance --access public
