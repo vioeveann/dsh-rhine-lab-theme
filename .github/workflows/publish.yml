@@ -38,16 +38,36 @@ jobs:
       - name: Is this version already published?
         id: check
         run: |
+          set -eu
           VERSION=$(node -p "require('./package.json').version")
+          NAME=$(node -p "require('./package.json').name")
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          if npm view "dsh-rhine-lab-theme@$VERSION" version >/dev/null 2>&1; then
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          {
+            echo "## pre-flight"
+            echo "- registry: \`$(npm config get registry)\`"
+            echo "- npm: $(npm -v), node: $(node -v)"
+            echo "- package: \`$NAME@$VERSION\`"
+            echo "- cwd: \`$(pwd)\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
             echo "already=true" >> "$GITHUB_OUTPUT"
-            echo "dsh-rhine-lab-theme@$VERSION is already on the registry, skipping."
+            echo "→ already on the registry, skipping" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "already=false" >> "$GITHUB_OUTPUT"
-            echo "dsh-rhine-lab-theme@$VERSION is not on the registry yet, will publish."
+            echo "→ not on the registry yet, will publish" >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Publish
         if: steps.check.outputs.already == 'false'
-        run: npm publish --provenance --access public
+        run: |
+          set +e
+          npm publish --provenance --access public 2>&1 | tee /tmp/publish.log
+          STATUS=${PIPESTATUS[0]}
+          {
+            echo "## npm publish exit code: $STATUS"
+            echo '```'
+            tail -n 40 /tmp/publish.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $STATUS
